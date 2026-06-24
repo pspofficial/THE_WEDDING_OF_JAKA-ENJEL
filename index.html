@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan: Jaka & Enjel</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #c79221;
+            --dark: #000000;
+            --bg-light: #f8f7f6cc;
+            --text-main: #1d1d1d;
+            --bg-main: url('jaka.jpg'); 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background-image: var(--bg-main); background-size: cover; background-attachment: fixed; color: var(--text-main); overflow-x: hidden; scroll-behavior: smooth; }
+        .title-font { font-family: 'Great Vibes', cursive; color: var(--gold); font-weight: normal; }
+
+        /* KELAS ANIMASI SAAT SCROLL */
+        .slide-up { opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; }
+        .zoom-in { opacity: 0; transform: scale(0.8); transition: all 0.8s ease-out; }
+        .fade-in { opacity: 0; transition: all 1s ease-out; }
+        
+        .show-anim { opacity: 1 !important; transform: translateY(0) scale(1) !important; }
+
+        /* COVER */
+        #cover-screen {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('WhatsApp Image 2026-06-24 at 05.16.01 (1).jpeg') center/cover;
+            z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center; transition: transform 0.8s ease-in-out, opacity 0.8s; padding: 20px;
+        }
+
+        .btn-gold {
+            background-color: var(--gold); color: white; padding: 12px 30px;
+            border: none; border-radius: 30px; font-size: 1rem; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(197, 168, 128, 0.4); transition: transform 0.2s;
+            text-decoration: none; display: inline-block; font-family: inherit;
+        }
+        .btn-gold:hover { transform: scale(1.05); }
+
+        section { padding: 80px 20px; max-width: 800px; margin: 0 auto; text-align: center; }
+        
+        /* KOTAK COUNTDOWN */
+        .cd-wrapper { display: flex; justify-content: center; gap: 12px; margin-top: 25px; }
+        .cd-box { background: var(--dark); color: white; padding: 15px 10px; border-radius: 12px; width: 75px; box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+        .cd-box span { font-size: 1.8rem; font-weight: 600; color: var(--gold); display: block; line-height: 1; }
+        .cd-box p { font-size: 0.75rem; margin-top: 5px; color: #CCC; }
+
+        /* KISAH CINTA (TIMELINE) */
+        .timeline { position: relative; max-width: 600px; margin: 40px auto 0; text-align: left; border-left: 2px solid var(--gold); padding-left: 25px; }
+        .timeline-item { margin-bottom: 50px; position: relative; opacity: 0; transform: translateX(-50px); transition: all 0.8s ease-out; }
+        .timeline-item.show-anim { opacity: 1; transform: translateX(0); } 
+        .timeline-dot { position: absolute; left: -32px; top: 0; background: var(--gold); width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--bg-light); }
+        
+        .timeline-content { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .timeline-image { width: 150px; height: 150px; border-radius: 12px; object-fit: cover; border: 3px solid var(--gold); }
+        .timeline-text { flex: 1; min-width: 200px; }
+
+        .timeline-date { font-size: 0.85rem; font-weight: 600; color: var(--gold); }
+        .timeline-item h4 { font-size: 1.1rem; color: var(--dark); margin: 3px 0; }
+        .timeline-item p { font-size: 0.9rem; color: #666; line-height: 1.6; }
+
+        /* GALERI FOTO */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 30px; }
+        .gallery-grid img { width: 100%; height: 220px; object-fit: cover; border-radius: 12px; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .gallery-grid img:hover { transform: scale(1.03); }
+
+        /* KARTU & FORM */
+        .card { background: white; border-radius: 16px; padding: 35px 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); margin: 25px 0; border-top: 4px solid var(--gold); }
+        form { display: flex; flex-direction: column; gap: 15px; max-width: 500px; margin: 30px auto 0; text-align: left; }
+        form label { font-size: 0.9rem; font-weight: 600; color: var(--dark); }
+        input, select, textarea { padding: 12px; border: 1px solid #E0E0E0; border-radius: 8px; font-family: inherit; font-size: 0.95rem; }
+
+        /* DAFTAR UCAPAN LIVE */
+        .wish-stream { max-height: 350px; overflow-y: auto; background: white; border-radius: 12px; padding: 20px; margin-top: 30px; text-align: left; border: 1px solid #EAEAEA; }
+        .wish-item { border-bottom: 1px solid #F0F0F0; padding-bottom: 15px; margin-bottom: 15px; }
+        .wish-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .badge-hadir { background-color: #D4EDDA; color: #155724; font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; font-weight: 600; margin-left: 8px; }
+
+        /* DAFTAR KADO FISIK */
+        .gift-list { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+        .gift-item { display: flex; justify-content: space-between; align-items: center; background: var(--bg-light); padding: 15px 20px; border-radius: 10px; border: 1px solid #E5E5E5; text-align: left; }
+
+        /* SARANA PROMOSI */
+        .promo-banner { background-color: rgba(20, 20, 20, 0.9); padding: 20px; margin-top: 40px; border-top: 2px solid var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-radius: 15px; }
+        .promo-banner h4 { font-family: 'Poppins', sans-serif; font-size: 0.85rem; color: #BBB; letter-spacing: 1px; font-weight: 300; }
+        .promo-logo { display: flex; align-items: center; gap: 10px; color: var(--gold); text-decoration: none; font-size: 1.4rem; font-weight: 600; transition: transform 0.3s ease; }
+        .promo-logo:hover { transform: scale(1.05); color: #fff; }
+        .promo-logo i { font-size: 1.8rem; }
+        .promo-desc { font-size: 0.75rem; color: #777; margin-top: 5px; }
+
+        /* EFEK KELOPAK BUNGA JATUH */
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        .petal {
+            position: fixed;
+            top: -10px;
+            pointer-events: none;
+            z-index: 10000;
+            width: 30px;
+            height: 30px;
+            background-image: url('daunjatuh.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.8;
+            animation: fall infinite linear;
+        }
+
+        /* TOMBOL FLOAT MUSIK & AUTO SCROLL */
+        .floating-btn { position: fixed; right: 25px; background: var(--gold); color: white; border: none; border-radius: 50%; width: 50px; height: 50px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 1000; display: none; font-size: 1.2rem; transition: background 0.3s, opacity 0.3s; }
+        #music-btn { bottom: 25px; }
+        #autoscroll-btn { bottom: 85px; } 
+        
+        .hide-cover { transform: translateY(-100vh); opacity: 0; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <div id="cover-screen">
+        <p class="slide-up show-anim" style="letter-spacing: 3px; font-size: 0.9rem; transition-delay: 0.2s;">THE WEDDING OF</p>
+        <h1 class="title-font zoom-in show-anim" style="font-size: 4.5rem; margin: 10px 0; transition-delay: 0.4s;">Jaka & Enjel</h1>
+        <p class="slide-up show-anim" style="margin-bottom: 40px; font-weight: 300; transition-delay: 0.6s;">Minggu, 24 Oktober 2026</p>
+        
+        <div class="fade-in show-anim" style="margin-bottom: 30px; transition-delay: 0.8s;">
+            <p style="font-size: 0.8rem; color: #CCC;">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+            <h3 style="font-size: 1.3rem; margin-top: 5px;">Tamu Undangan</h3>
+        </div>
+
+        <button class="btn-gold zoom-in show-anim" style="transition-delay: 1s;" onclick="bukaUndangan()"><i class="fa-solid fa-envelope-open-text" style="margin-right: 8px;"></i> Buka Undangan</button>
+    </div>
+
+    <section id="opening">
+        <p class="zoom-in" style="font-size: 0.95rem; font-style: italic; line-height: 1.8; color: #000000; background: rgba(255,255,255,0.7); padding: 20px; border-radius: 12px;">
+            "وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةًۗ اِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ ۝٢١
+            Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya..." <br>
+            <span style="font-weight: 600; color: var(--dark); display: block; margin-top: 10px;">(QS. Ar-Rum: 21)</span>
+        </p>
+    </section>
+
+    <section id="couple" style="padding-top: 0;">
+        <p class="slide-up" style="color: var(--black); font-weight: 600; letter-spacing: 2px;">SANG MEMPELAI</p>
+        <h2 class="title-font fade-in" style="font-size: 3.5rem; margin-bottom: 20px;">Mempelai Berbahagia</h2>
+        
+        <div class="slide-up" style="display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; margin-top: 40px; background: rgba(255,255,255,0.7); padding: 30px 10px; border-radius: 20px;">
+            <div class="zoom-in" style="width: 280px; margin: 15px 0;">
+                <img src="WhatsApp Image 2026-06-24 at 05.16.00 (1).jpeg" style="width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); margin-bottom: 15px;" alt="Pria">
+                <h3 style="font-size: 1.3rem;">Jaka umbara ( Jaka )</h3>
+                <p style="font-size: 0.85rem; color: #555; margin-top: 5px;">Putra Ke-5 Dari Bapak Udin Wahyudin & Caskirah</p>
+            </div>
+            <div class="title-font fade-in" style="font-size: 5.5rem;">&</div>
+            <div class="zoom-in" style="width: 280px; margin: 15px 0;">
+                <img src="90bd719d-bb91-4f29-aba3-49d4421f86d8.jpg" style="width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); margin-bottom: 15px;" alt="Wanita">
+                <h3 style="font-size: 1.3rem;">Enjelika Oktaviani ( Enjel )</h3>
+                <p style="font-size: 0.85rem; color: #555; margin-top: 5px;">Putri Ke-3 Dari Bapak Edi Carsedi & Ikah Atikah</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="countdown" style="background-color: rgba(155, 152, 152, 0.568); max-width: 100%;">
+        <p class="slide-up" style="color: var(--Black); font-weight: 600; letter-spacing: 2px;">MENGHITUNG HARI</p>
+        <h2 class="title-font fade-in" style="font-size: 3.2rem;">Menuju Hari Bahagia</h2>
+        
+        <div class="cd-wrapper">
+            <div class="cd-box slide-up" style="transition-delay: 0.1s;"><span id="days">00</span><p>Hari</p></div>
+            <div class="cd-box slide-up" style="transition-delay: 0.2s;"><span id="hours">00</span><p>Jam</p></div>
+            <div class="cd-box slide-up" style="transition-delay: 0.3s;"><span id="minutes">00</span><p>Menit</p></div>
+            <div class="cd-box slide-up" style="transition-delay: 0.4s;"><span id="seconds">00</span><p>Detik</p></div>
+        </div>
+    </section>
+
+    <section id="event">
+        <p class="slide-up" style="color: var(--gold); font-weight: 600; letter-spacing: 2px; text-shadow: 1px 1px 2px white;">WAKTU & TEMPAT</p>
+        <h2 class="title-font fade-in" style="font-size: 3.5rem; text-shadow: 2px 2px 4px white;">Rangkaian Acara</h2>
+
+        <div class="card slide-up">
+            <h3 style="letter-spacing: 1px; margin-bottom: 15px;">AKAD NIKAH</h3>
+            <p style="font-weight: 600; font-size: 1.1rem;">RABU, 2 Desember 2026</p>
+            <p style="color: #666; margin: 5px 0 15px;">Pukul 08.00 WIB - Selesai</p>
+            <p style="font-size: 0.9rem; line-height: 1.6;"><strong>Musholla Al-Ikhlas</strong><br>Jl. Dusun Puhun Rt/Rw 002/003 Desa: jatimula Kec. Cidahu Kab. Kuningan Jawabarat</p>
+        </div>
+
+        <div class="card slide-up" style="transition-delay: 0.2s;">
+            <h3 style="letter-spacing: 1px; margin-bottom: 15px;">RESEPSI PERNIKAHAN</h3>
+            <p style="font-weight: 600; font-size: 1.1rem;">RABU, 2 Desember 2026</p>
+            <p style="color: #666; margin: 5px 0 15px;">Pukul 10.00 - Selesai</p>
+            <p style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 25px;"><strong>Lapangan sepak bola desa mekarjaya</strong><br>Jl. Raya Waled Desa Mekarjaya, Kec. Cimahi, Kabupaten Kuningan, Jawa Barat 45582</p>
+            <a href="https://maps.app.goo.gl/5HSVEx9p6xqCYb1J8" target="_blank" class="btn-gold zoom-in"><i class="fa-solid fa-location-dot" style="margin-right: 8px;"></i> Buka Google Maps</a>
+        </div>
+    </section>
+
+    <section id="story" style="background-color: rgba(255, 255, 255, 0.85); max-width: 100%;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <p class="slide-up" style="color: var(--gold); font-weight: 600; letter-spacing: 2px;">OUR JOURNEY</p>
+            <h2 class="title-font fade-in" style="font-size: 3.5rem;">Kisah Cinta Kami</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <img src="9997d75f-11f9-47c2-b504-196e7f2b58ca.jpg" class="timeline-image" alt="Pertemuan Pertama">
+                        <div class="timeline-text">
+                            <span class="timeline-date">Desember 2023</span>
+                            <h4>Pertemuan Pertama</h4>
+                            <p>awal pertemuan dibangku sekolahan berawal dari pertemanan saling cerita satu sama lain.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <img src="b51d10e1-2b8e-487a-9605-14114e6f6f19.jpg" class="timeline-image" alt="Menyatukan Komitmen">
+                        <div class="timeline-text">
+                            <span class="timeline-date">Oktober 2024</span>
+                            <h4>Menyatukan Komitmen</h4>
+                            <p>komitmen 14 maret 2019 karna sering nya intraksi dan satu visi misi kita memutuskan berkomitmen untuk menjaga satu sama lain.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <img src="acf9baa6-0e3f-4209-b4a0-8adbbd0e72bc.jpg" class="timeline-image" alt="Momen Lamaran">
+                        <div class="timeline-text">
+                            <span class="timeline-date">Januari 2026</span>
+                            <h4>Momen Lamaran</h4>
+                            <p>23  maret 2026 dia datang kerumah membawa keluarga nya dengan niat yg tulus untuk membuktikan bahwa saya lah tujuan hidupnya.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" style="background: rgba(255,255,255,0.4);">
+        <p class="slide-up" style="color: var(--gold); font-weight: 600; letter-spacing: 2px;">OUR MOMENTS</p>
+        <h2 class="title-font fade-in" style="font-size: 3.5rem;">Galeri Kebahagiaan</h2>
+
+        <div class="gallery-grid">
+            <img src="galeri-1.jpeg" class="zoom-in" alt="Gallery 1" style="transition-delay: 0.1s;">
+            <img src="galeri2.jpeg" class="zoom-in" alt="Gallery 2" style="transition-delay: 0.2s;">
+            <img src="galeri3.png" class="zoom-in" alt="Gallery 3" style="transition-delay: 0.3s;">
+            <img src="galeri4.jpeg" class="zoom-in" alt="Gallery 4" style="transition-delay: 0.4s;">
+        </div>
+    </section>
+
+    <section id="ig-filter" style="background-color: var(--dark); color: white; max-width: 100%; padding: 60px 20px;">
+        <div style="max-width: 600px; margin: 0 auto;" class="slide-up">
+            <i class="fa-brands fa-instagram zoom-in" style="font-size: 3.5rem; color: var(--gold); margin-bottom: 15px;"></i>
+            <h2 class="title-font" style="font-size: 3.2rem;">Capture Our Moments</h2>
+            <p style="font-size: 0.9rem; color: #CCC; margin-bottom: 25px; line-height: 1.6;">Ikut serta mengabadikan hari bahagia kami dengan menggunakan filter Instagram Story khusus yang telah kami sediakan.</p>
+            <a href="https://instagram.com" target="_blank" class="btn-gold zoom-in" style="background-color: white; color: var(--dark); font-weight: 600;"><i class="fa-solid fa-wand-magic-sparkles" style="margin-right: 8px;"></i> Gunakan Filter IG</a>
+        </div>
+    </section>
+
+    <section id="rsvp" style="background: rgba(255,255,255,0.7); border-radius: 20px; margin: 40px auto;" class="slide-up">
+        <p style="color: var(--gold); font-weight: 600; letter-spacing: 2px;">BUKU TAMU</p>
+        <h2 class="title-font fade-in" style="font-size: 3.5rem;">Kirim Doa & Kehadiran</h2>
+
+        <form id="form-rsvp" onsubmit="kirimRSVP(event)" class="fade-in">
+            <div>
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" style="width: 100%; margin-top: 5px;" placeholder="Tuliskan nama Anda..." required>
+            </div>
+            <div>
+                <label for="kehadiran">Konfirmasi Kehadiran</label>
+                <select id="kehadiran" style="width: 100%; margin-top: 5px;" required>
+                    <option value="" disabled selected>Pilih salah satu...</option>
+                    <option value="Hadir">Ya, Saya akan hadir</option>
+                    <option value="Tidak Hadir">Maaf, tidak bisa hadir</option>
+                </select>
+            </div>
+            <div>
+                <label for="pesan">Ucapan & Doa</label>
+                <textarea id="pesan" rows="4" style="width: 100%; margin-top: 5px;" placeholder="Tuliskan harapan dan doa untuk mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="btn-gold" style="text-align: center; margin-top: 10px;"><i class="fa-solid fa-paper-plane" style="margin-right: 8px;"></i> Kirim Ucapan</button>
+        </form>
+
+        <div class="wish-stream fade-in" id="daftar-ucapan-container">
+            <div class="wish-item">
+                <h4 style="font-size: 0.95rem; color: var(--dark);">Bapak & Ibu Direktur <span class="badge-hadir">Hadir</span></h4>
+                <p style="font-size: 0.85rem; color: #666; margin-top: 4px;">Selamat menempuh hidup baru Jaka & Enjel! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.</p>
+            </div>
+            <div class="wish-item">
+                <h4 style="font-size: 0.95rem; color: var(--dark);">Sarah (Teman Kuliah) <span class="badge-hadir" style="background:#F8D7DA; color:#721C24;">Tidak Hadir</span></h4>
+                <p style="font-size: 0.85rem; color: #666; margin-top: 4px;">Huhuu sedih banget nggak bisa dateng pas hari H karena di luar kota. Lancar yaa kalian sampai hari H!</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gift" style="background-color: rgba(255, 255, 255, 0.85); max-width: 100%;">
+        <div style="max-width: 650px; margin: 0 auto;">
+            <i class="fa-solid fa-gift zoom-in" style="font-size: 2.5rem; color: var(--gold); margin-bottom: 10px;"></i>
+            <h2 class="title-font fade-in" style="font-size: 3.5rem;">Kado Cinta</h2>
+            <p class="fade-in" style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 25px;">Kehadiran serta doa restu Anda adalah kado terindah. Namun jika Anda ingin mengirimkan tanda kasih secara langsung, dapat melalui:</p>
+
+            <<div class="card slide-up" style="border-top: none; background: var(--bg-light); border: 1px solid #EAEAEA;">
+    <!-- Bagian ini diganti dari teks menjadi gambar logo -->
+    <img src="bankmandiri.png" alt="Bank Mandiri" style="height: 40px; margin-bottom: 10px; object-fit: contain;">
+    
+    <p style="font-size: 1.5rem; font-weight: 600; letter-spacing: 2px; color: var(--dark);" id="norek">1390031360468</p>
+    <p style="font-size: 0.85rem; color: #777; margin-top: 5px; margin-bottom: 15px;">a.n ENJEL LIKA</p>
+    
+    <button class="btn-gold" style="font-size: 0.85rem; padding: 8px 20px;" onclick="salinNorek()">
+        <i class="fa-regular fa-copy" style="margin-right: 5px;"></i> Salin Rekening
+    </button>
+</div>
+            </div>
+
+            <h3 class="slide-up" style="margin-top: 50px; font-size: 1.3rem; text-align: left;">Daftar Kado Fisik (Wishlist)</h3>
+            <p class="fade-in" style="font-size: 0.85rem; color: #777; text-align: left; margin-bottom: 15px;">Alamat Kirim: Jl. Gatot Subroto No. 45, Jakarta Selatan (Rumah Enjel)</p>
+            
+            <div class="gift-list">
+                <div class="gift-item slide-up" style="transition-delay: 0.1s;">
+                    <div>
+                        <h5 style="font-size: 1rem; color: var(--dark);">Tiket liburan</h5>
+                        <p style="font-size: 0.8rem; color: #888;">Lokasi Tujuan Random</p>
+                    </div>
+                    <button class="btn-gold" style="padding: 8px 18px; font-size: 0.85rem;" onclick="klaimKado('Tiket liburan')">Pilih Kado Ini</button>
+                </div>
+                <div class="gift-item slide-up" style="transition-delay: 0.2s;">
+                    <div>
+                        <h5 style="font-size: 1rem; color: var(--dark);">Shopping Vouchers</h5>
+                        <p style="font-size: 0.8rem; color: #888;"> Shopee, Lazada, Tiktok</p>
+                    </div>
+                    <button class="btn-gold" style="padding: 8px 18px; font-size: 0.85rem;" onclick="klaimKado('Shopping Vouchers')">Pilih Kado Ini</button>
+                </div>
+                <div class="gift-item slide-up" style="transition-delay: 0.3s;">
+                    <div>
+                        <h5 style="font-size: 1rem; color: var(--dark);">Bedcover Set (Queen Size)</h5>
+                        <p style="font-size: 0.8rem; color: #888;">Warna Earth Tone / Pastel</p>
+                    </div>
+                    <button class="btn-gold" style="padding: 8px 18px; font-size: 0.85rem;" onclick="klaimKado('Bedcover Set')">Pilih Kado Ini</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="closing" style="background: rgba(255,255,255,0.7); margin-bottom: 40px; border-radius: 20px;" class="zoom-in">
+        <h2 class="title-font" style="font-size: 3rem; margin-bottom: 15px;">Kalimat Penutup</h2>
+        <p style="font-size: 0.95rem; line-height: 1.8; color: #444;">
+            Dari hati yang paling dalam, kami mengucapkan terima kasih yang sebesar-besarnya atas kehadiran dan doa restu Bapak/Ibu/Saudara/i sekalian. Tanpa kiranya doa restu dari kalian semua, momen bahagia ini tidak akan terasa lengkap. <br><br>
+            Semoga Tuhan Yang Maha Esa melimpahkan rahmat serta kebahagiaan kepada kita semua. Sampai jumpa di hari bahagia kami!
+        </p>
+    </section>
+
+    <footer style="background-color: var(--dark); color: white; padding: 60px 20px 40px; text-align: center;">
+        <p class="fade-in" style="font-size: 0.85rem; color: #AAA; margin-bottom: 10px;">Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu berkenan hadir.</p>
+        <h2 class="title-font zoom-in" style="font-size: 3rem; margin: 15px 0;">Jaka & Enjel</h2>
+        
+        <!-- SARANA PROMOSI -->
+        <<!-- SARANA PROMOSI -->
+<div class="promo-banner slide-up">
+    <h4 style="margin-bottom: 5px;">Powered By:</h4>
+
+    <a href="https://api.whatsapp.com/send?phone=6285782622827&text=Halo%20Admin%20Partner%20Solution%20Printing,%20saya%20mau%20tanya%20info%20pembuatan%20undangan%20digital." 
+       target="_blank" 
+       class="promo-logo" 
+       style="color: var(--gold) !important; text-decoration: none !important; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        
+        <!-- Logo -->
+        <img src="logopsp.png" alt="Logo Partner Solution" style="height: 40px; width: auto; object-fit: contain;">
+
+        <!-- Tulisan di bawah logo -->
+        <span style="font-weight: 600; font-size: 1rem; color: #c79221;">Info Selanjutnya Klik Disini</span>
+    </a>
+
+    <p class="promo-desc" style="margin-top: 10px;">Percetakan & Uundangan digital. Wujudkan momen Anda dengan desain terbaik.<br></p>
+</div>
+</div>
+        </div>
+
+        <p style="font-size: 0.75rem; color: #555; margin-top: 30px;">© 2026 All Rights Reserved.</p>
+    </footer>
+
+    <audio id="bg-sound" loop preload="auto">
+        <source src="Pernikahan Digital - Our Wedding Link.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="autoscroll-btn" class="floating-btn" onclick="toggleAutoScroll()" title="Auto Scroll"><i class="fa-solid fa-angles-down"></i></button>
+    <button id="music-btn" class="floating-btn" onclick="toggleMusik()" title="Play/Pause Music"><i class="fa-solid fa-music"></i></button>
+
+    <script>
+        const coverScreen = document.getElementById('cover-screen');
+        const bgMusic = document.getElementById('bg-sound');
+        const musicTombol = document.getElementById('music-btn');
+        const autoScrollTombol = document.getElementById('autoscroll-btn');
+        
+        let kondisiMusik = false;
+        let isAutoScrolling = false;
+        let autoScrollInterval;
+
+        window.onload = function() { 
+            document.body.style.overflowY = 'hidden'; 
+            generatePetals(); 
+        } 
+
+        function bukaUndangan() {
+            coverScreen.classList.add('hide-cover');
+            document.body.style.overflowY = 'auto';
+            
+            // Tampilkan tombol melayang
+            musicTombol.style.display = 'block'; 
+            autoScrollTombol.style.display = 'block';
+
+            bgMusic.play().then(() => {
+                kondisiMusik = true;
+            }).catch(() => { 
+                console.log("Autoplay dicegah oleh browser.");
+            });
+        }
+
+        // FUNGSI TOGGLE MUSIK
+        function toggleMusik() {
+            if (kondisiMusik) {
+                bgMusic.pause();
+                musicTombol.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+                musicTombol.style.opacity = '0.6';
+            } else {
+                bgMusic.play();
+                musicTombol.innerHTML = '<i class="fa-solid fa-music"></i>';
+                musicTombol.style.opacity = '1';
+            }
+            kondisiMusik = !kondisiMusik;
+        }
+
+        // FUNGSI AUTO SCROLL
+        function toggleAutoScroll() {
+            if (isAutoScrolling) {
+                clearInterval(autoScrollInterval);
+                autoScrollTombol.innerHTML = '<i class="fa-solid fa-angles-down"></i>';
+                autoScrollTombol.style.opacity = '1';
+            } else {
+                autoScrollInterval = setInterval(() => {
+                    window.scrollBy(0, 1);
+                    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 2) {
+                        toggleAutoScroll(); 
+                    }
+                }, 25);
+                autoScrollTombol.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                autoScrollTombol.style.opacity = '0.6';
+            }
+            isAutoScrolling = !isAutoScrolling;
+        }
+
+        // FITUR INTERSECTION OBSERVER UNTUK ANIMASI SCROLL (MENGGANTIKAN EVENT LISTENER MANUAL)
+        const animObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show-anim');
+                    // Menghilangkan obsevasi jika ingin animasi hanya sekali jalan:
+                    // observer.unobserve(entry.target);
+                } else {
+                    // Hapus baris ini jika Anda tidak ingin animasi berulang saat discroll ke atas kembali
+                    entry.target.classList.remove('show-anim'); 
+                }
+            });
+        }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+
+        // Memasang observer ke semua class animasi & timeline
+        document.querySelectorAll('.slide-up, .zoom-in, .fade-in, .timeline-item').forEach(el => {
+            animObserver.observe(el);
+        });
+
+        // FUNGSI COUNTDOWN MUNDUR
+        const targetDate = new Date("Oct 24, 2026 08:00:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if(distance < 0) return;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+        }, 1000);
+
+        // FUNGSI SALIN NO. REKENING
+        function salinNorek() {
+            const teks = document.getElementById("norek").innerText;
+            navigator.clipboard.writeText(teks);
+            alert("Nomor Rekening BCA berhasil disalin ke clipboard!");
+        }
+
+        // FUNGSI KLAIM KADO FISIK KE WHATSAPP
+        function klaimKado(namaBarang) {
+            const namaTamu = prompt(`Anda akan mengirimkan kado "${namaBarang}".\nSilakan masukkan nama Anda:`);
+            if (namaTamu && namaTamu.trim() !== "") {
+                const waText = encodeURIComponent(`Halo Jaka & Enjel, saya *${namaTamu}* ingin mengonfirmasi akan mengirimkan kado fisik berupa *[${namaBarang}]* ke alamat kalian. Semoga lancar sampai hari H!`);
+                window.open(`https://api.whatsapp.com/send?phone=6283160153760&text=${waText}`, '_blank'); 
+            }
+        }
+
+        // FUNGSI RSVP + INJECT UCAPAN SECARA LIVE
+        function kirimRSVP(event) {
+            event.preventDefault();
+            const nama = document.getElementById('nama').value;
+            const status = document.getElementById('kehadiran').value;
+            const pesan = document.getElementById('pesan').value;
+
+            const ucapanBaru = document.createElement('div');
+            ucapanBaru.classList.add('wish-item');
+            ucapanBaru.style.animation = "fall 0.5s ease-out"; // Efek sederhana saat muncul
+            
+            const styleBadge = status === 'Hadir' ? '' : 'style="background-color:#F8D7DA; color:#721C24;"';
+            
+            ucapanBaru.innerHTML = `
+                <h4 style="font-size: 0.95rem; color: var(--dark);">${nama} <span class="badge-hadir" ${styleBadge}>${status}</span></h4>
+                <p style="font-size: 0.85rem; color: #666; margin-top: 4px;">${pesan}</p>
+            `;
+
+            const wadahUcapan = document.getElementById('daftar-ucapan-container');
+            wadahUcapan.insertBefore(ucapanBaru, wadahUcapan.firstChild);
+
+            alert(`Terima kasih, ${nama}! Ucapan & konfirmasi kehadiran (${status}) berhasil terkirim.`);
+            document.getElementById('form-rsvp').reset();
+        }
+
+        // FUNGSI EFEK KELOPAK BUNGA JATUH
+        function generatePetals() {
+            for (let i = 0; i < 40; i++) { 
+                createPetal();  
+            }
+        }
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+
+            petal.style.position = 'fixed';
+            
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.width = '30px';
+            petal.style.height = '30px';
+            petal.style.animationDuration = Math.random() * 5 + 5 + 's'; 
+            petal.style.animationDelay = Math.random() * 5 + 's'; 
+            
+            document.body.appendChild(petal);
+            
+            petal.addEventListener('animationend', function() {
+                petal.remove();
+                createPetal(); 
+            });
+        }
+    </script>
+</body>
+</html>
