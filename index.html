@@ -158,13 +158,13 @@
             <div class="zoom-in" style="width: 280px; margin: 15px 0;">
                 <img src="WhatsApp Image 2026-06-24 at 05.16.00 (1).jpeg" style="width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); margin-bottom: 15px;" alt="Pria">
                 <h3 style="font-size: 1.3rem;">Jaka umbara ( Jaka )</h3>
-                <p style="font-size: 0.85rem; color: #555; margin-top: 5px;">Putra Ke-5 Dari Bapak Udin Wahyudin & Caskirah</p>
+                <p style="font-size: 0.85rem; color: #555; margin-top: 5px;">Putra Ke-5 Dari Bapak. Udin Wahyudin & Ibu. Caskirah</p>
             </div>
             <div class="title-font fade-in" style="font-size: 5.5rem;">&</div>
             <div class="zoom-in" style="width: 280px; margin: 15px 0;">
                 <img src="90bd719d-bb91-4f29-aba3-49d4421f86d8.jpg" style="width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); margin-bottom: 15px;" alt="Wanita">
                 <h3 style="font-size: 1.3rem;">Enjelika Oktaviani ( Enjel )</h3>
-                <p style="font-size: 0.85rem; color: #555; margin-top: 5px;">Putri Ke-3 Dari Bapak Edi Carsedi & Ikah Atikah</p>
+                <p style="font-size: 0.85rem; color: #555; margin-top: 5px;">Putri Ke-3 Dari Bapak, Edi Carsedi & Ibu. Ikah Atikah</p>
             </div>
         </div>
     </section>
@@ -189,7 +189,7 @@
             <h3 style="letter-spacing: 1px; margin-bottom: 15px;">AKAD NIKAH</h3>
             <p style="font-weight: 600; font-size: 1.1rem;">RABU, 2 Desember 2026</p>
             <p style="color: #666; margin: 5px 0 15px;">Pukul 08.00 WIB - Selesai</p>
-            <p style="font-size: 0.9rem; line-height: 1.6;"><strong>Musholla Al-Ikhlas</strong><br>Jl. Dusun Puhun Rt/Rw 002/003 Desa: jatimula Kec. Cidahu Kab. Kuningan Jawabarat</p>
+            <p style="font-size: 0.9rem; line-height: 1.6;"><strong>Musholla Al-Ikhlas</strong><br>Jl. Dusun Puhun Rt/Rw 002/003 Desa: jatimulya Kec. Cidahu Kab. Kuningan Jawabarat</p>
         </div>
 
         <div class="card slide-up" style="transition-delay: 0.2s;">
@@ -321,7 +321,7 @@
             </div>
 
             <h3 class="slide-up" style="margin-top: 50px; font-size: 1.3rem; text-align: left;">Daftar Kado Fisik (Wishlist)</h3>
-            <p class="fade-in" style="font-size: 0.85rem; color: #777; text-align: left; margin-bottom: 15px;">Alamat Kirim: Jl. Gatot Subroto No. 45, Jakarta Selatan (Rumah Enjel)</p>
+            <p class="fade-in" style="font-size: 0.85rem; color: #777; text-align: left; margin-bottom: 15px;">Alamat Kirim: Dusun Puhun RT/RW 002/003 Kel : Jatimulya Kec. Cidahu Kab. Kuningan Jawa barat (Rumah Enjel)</p>
             
             <div class="gift-list">
                 <div class="gift-item slide-up" style="transition-delay: 0.1s;">
@@ -511,15 +511,16 @@
         }
 
         // FUNGSI RSVP + INJECT UCAPAN SECARA LIVE
+        // FUNGSI RSVP + INJECT UCAPAN SECARA LIVE
         function kirimRSVP(event) {
             event.preventDefault();
             const nama = document.getElementById('nama').value;
             const status = document.getElementById('kehadiran').value;
             const pesan = document.getElementById('pesan').value;
 
+            // 1. Tampilkan di layar
             const ucapanBaru = document.createElement('div');
             ucapanBaru.classList.add('wish-item');
-            ucapanBaru.style.animation = "fall 0.5s ease-out"; // Efek sederhana saat muncul
             
             const styleBadge = status === 'Hadir' ? '' : 'style="background-color:#F8D7DA; color:#721C24;"';
             
@@ -531,8 +532,15 @@
             const wadahUcapan = document.getElementById('daftar-ucapan-container');
             wadahUcapan.insertBefore(ucapanBaru, wadahUcapan.firstChild);
 
-            alert(`Terima kasih, ${nama}! Ucapan & konfirmasi kehadiran (${status}) berhasil terkirim.`);
+            // 2. Kirim ke WA
+            const nomorWA = "6283160153760"; // GANTI NOMOR WA KAMU
+            const teksWA = `Halo, ada konfirmasi kehadiran baru dari undangan Jaka & Enjel:%0A%0A*Nama:* ${nama}%0A*Status:* ${status}%0A*Ucapan:* ${pesan}`;
+            
+            window.open(`https://api.whatsapp.com/send?phone=${nomorWA}&text=${teksWA}`, '_blank');
+            
             document.getElementById('form-rsvp').reset();
+            alert(`Terima kasih, ${nama}! Konfirmasi Anda berhasil.`);
+        }
         }
 
         // FUNGSI EFEK KELOPAK BUNGA JATUH
